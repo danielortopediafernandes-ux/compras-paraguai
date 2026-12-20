@@ -1,0 +1,162 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}</style><title>Compras no Paraguai</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: uma coluna estreita, pensada para o celular na loja; cada item é um botão grande que risca ao tocar */
+:root{
+  --bg:#fbf6f7; --card:#ffffff; --fg:#2b2326; --muted:#80717a; --line:#ecdfe3;
+  --rosa:#d0587e; --rosa-suave:#fbe6ee; --ok:#3f9a6a; --ok-suave:#e3f3ea;
+  --font:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1619; --card:#272024; --fg:#f4eaee; --muted:#b3a3ab; --line:#3b3136;
+  --rosa:#ef8aab; --rosa-suave:#3d2530; --ok:#6cc995; --ok-suave:#1f3529; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1619; --card:#272024; --fg:#f4eaee; --muted:#b3a3ab; --line:#3b3136;
+  --rosa:#ef8aab; --rosa-suave:#3d2530; --ok:#6cc995; --ok-suave:#1f3529; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.4}
+.wrap{max-width:620px;margin:0 auto;padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:18px}
+h1{font-size:1.7rem;font-weight:800;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0}
+.topo{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;display:flex;flex-direction:column;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.barra{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.cont{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-variant-numeric:tabular-nums}
+.cont small{color:var(--muted);font-weight:600}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+section h2{margin:0;font-size:1.15rem;font-weight:800;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+section h2 span{font-size:.85rem;color:var(--rosa);font-weight:700;font-variant-numeric:tabular-nums}
+.nota{color:var(--muted);font-size:.9rem;margin:0 0 4px}
+button.item{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:10px;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent}
+button.item:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
+button.item:active{background:var(--rosa-suave)}
+.caixa{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--rosa);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.txt{min-width:0}
+.txt b{font-weight:600;display:block}
+.txt em{font-style:normal;color:var(--muted);font-size:.85rem}
+button.item.feito{background:var(--ok-suave)}
+button.item.feito .caixa{background:var(--ok);border-color:var(--ok)}
+button.item.feito .txt b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.total{background:var(--rosa-suave);border-color:transparent}
+.total p{margin:0}
+.rodape{color:var(--muted);font-size:.8rem;text-align:center}
+#estado{font-size:.8rem;color:var(--muted)}
+.limpar{all:unset;cursor:pointer;color:var(--muted);font-size:.85rem;text-decoration:underline;align-self:center;padding:8px}
+@media (prefers-reduced-motion:reduce){.barra i{transition:none}}
+</style></head><body>
+
+<div class="wrap">
+  <header>
+    <h1>🛍️ Compras no Paraguai</h1>
+    <p class="sub">Toque no item quando comprar: ele fica verde e riscado. Toque de novo para desfazer.</p>
+  </header>
+  <div class="topo">
+    <div class="cont"><span id="contagem">0 de 0 comprados</span><small id="estado">carregando…</small></div>
+    <div class="barra"><i id="progresso"></i></div>
+  </div>
+  <div id="lista"></div>
+  <section class="total">
+    <h2>💰 Orçamento total <span>US$ 133–240</span></h2>
+    <p>Sugestão: levar <b>US$ 200</b> para as compras que faltam.</p>
+    <p class="nota">Valores são estimativas da lista original, não preços conferidos nas lojas.</p>
+  </section>
+  <button class="limpar" id="limpar" type="button">Desmarcar tudo</button>
+  <p class="rodape">Enviado por: Claude Code · 20/12/2026</p>
+</div>
+
+<script>
+const GRUPOS=[
+ {t:"💄 Maquiagem",o:"US$ 27–33",n:"Orçamento sem o iluminador.",i:[
+  ["maq-corretivo","Corretivo Mari Maria Cover Up"],
+  ["maq-blush-rosa","Blush rosa Ruby Rose Stick"],
+  ["maq-blush-pessego","Blush pêssego Ruby Rose Naturally Look"],
+  ["maq-esponja","Esponjinha Ruby Rose"],
+  ["maq-pinceis","Kit de pincéis Cala (5 peças)"],
+  ["maq-iluminador","Iluminador","escolher na loja"]]},
+ {t:"🧖‍♀️ Acessórios de autocuidado",o:"US$ 10–25",i:[
+  ["auto-gelo","Massageador facial de gelo"],
+  ["auto-roller","Roller facial"],
+  ["auto-guasha","Pedra Gua Sha"],
+  ["auto-mascara","Máscara gel refrescante para os olhos"]]},
+ {t:"💇‍♀️ Cabelo",o:"US$ 15–30",i:[
+  ["cab-escova","Escova alisadora elétrica"]]},
+ {t:"📱 Eletrônicos",o:"já vistos na loja",i:[
+  ["ele-ipad","iPad","já visto na loja"],
+  ["ele-capa","Capa para iPad","já vista na loja"]]},
+ {t:"🤍 Decoração do quarto",o:"US$ 30–60",n:"Estilo clean, delicado e aconchegante: branco, bege, creme e rosa-claro.",i:[
+  ["dec-abajur","Abajur delicado"],
+  ["dec-lencol","Jogo de lençol bonito"],
+  ["dec-almofada","Almofada decorativa rosinha"],
+  ["dec-manta","Manta macia para o pé da cama"],
+  ["dec-vaso","Vasinho pequeno"],
+  ["dec-enfeite","Enfeite para a escrivaninha"],
+  ["dec-luminaria","Luminária de luz quente","opcional"],
+  ["dec-almofada2","Almofada de laço ou coração","opcional"]]},
+ {t:"🧳 Mala",o:"US$ 36–55",i:[
+  ["mala","Uma mala média, rosa-claro","econômica e barata · nem muito grande, nem muito pequena"]]},
+ {t:"✨ Joias",o:"US$ 15–37",n:"Nada de brincos, anéis ou outras peças!",i:[
+  ["joia-colar","Um colar dourado"],
+  ["joia-pulseira","Uma pulseira dourada"]]},
+ {t:"✅ Já resolvido",o:"",i:[
+  ["res-perfumes","Perfumes","já comprados",true]]}
+];
+const estado={};           // id -> true/false
+const padrao={};
+GRUPOS.forEach(g=>g.i.forEach(x=>{padrao[x[0]]=!!x[3];}));
+const botoes={};
+const lista=document.getElementById("lista");
+lista.style.cssText="display:flex;flex-direction:column;gap:14px";
+GRUPOS.forEach(g=>{
+  const s=document.createElement("section");
+  const h=document.createElement("h2");h.textContent=g.t;
+  if(g.o){const sp=document.createElement("span");sp.textContent=g.o;h.appendChild(sp);}
+  s.appendChild(h);
+  if(g.n){const p=document.createElement("p");p.className="nota";p.textContent=g.n;s.appendChild(p);}
+  g.i.forEach(([id,nome,obs])=>{
+    const b=document.createElement("button");b.type="button";b.className="item";b.id="it-"+id;
+    const c=document.createElement("span");c.className="caixa";c.setAttribute("aria-hidden","true");
+    const t=document.createElement("span");t.className="txt";
+    const bb=document.createElement("b");bb.textContent=nome;t.appendChild(bb);
+    if(obs){const e=document.createElement("em");e.textContent=obs;t.appendChild(e);}
+    b.append(c,t);b.addEventListener("click",()=>alternar(id));
+    s.appendChild(b);botoes[id]=b;
+  });
+  lista.appendChild(s);
+});
+function feito(id){return id in estado?estado[id]:padrao[id];}
+function pintar(){
+  let tot=0,ok=0;
+  for(const id in botoes){tot++;const f=feito(id);if(f)ok++;
+    const b=botoes[id];b.classList.toggle("feito",f);b.setAttribute("aria-pressed",f?"true":"false");
+    b.querySelector(".caixa").textContent=f?"✓":"";}
+  document.getElementById("contagem").textContent=ok+" de "+tot+" comprados";
+  document.getElementById("progresso").style.width=(tot?ok/tot*100:0)+"%";
+}
+// guarda local (sempre) + banco compartilhado (quando disponível)
+const CHAVE="compras-paraguai-2026";
+try{Object.assign(estado,JSON.parse(localStorage.getItem(CHAVE)||"{}"));}catch(e){}
+pintar();
+function salvarLocal(){try{localStorage.setItem(CHAVE,JSON.stringify(estado));}catch(e){}}
+let db=null;
+const elEstado=document.getElementById("estado");
+elEstado.textContent="marcações salvas neste celular";
+async function alternar(id){
+  estado[id]=!feito(id);pintar();salvarLocal();
+  if(db){try{await db.doc("itens/"+id).set({feito:estado[id],quando:Date.now()});elEstado.textContent="sincronizado ✓";}
+    catch(e){elEstado.textContent="marcações salvas neste celular";}}
+}
+document.getElementById("limpar").addEventListener("click",async()=>{
+  const b=document.getElementById("limpar");
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Toque de novo para confirmar";setTimeout(()=>{b.dataset.c="";b.textContent="Desmarcar tudo";},4000);return;}
+  b.dataset.c="";b.textContent="Desmarcar tudo";
+  for(const id in botoes){ if(feito(id)!==padrao[id]){estado[id]=padrao[id];
+    if(db){try{await db.doc("itens/"+id).set({feito:padrao[id],quando:Date.now()});}catch(e){}}}}
+  pintar();salvarLocal();
+});
+
+</script>
+</body></html>
