@@ -59,50 +59,29 @@ button.item.feito .txt b{text-decoration:line-through;text-decoration-thickness:
     <div class="barra"><i id="progresso"></i></div>
   </div>
   <div id="lista"></div>
-  <section class="total">
-    <h2>💰 Orçamento total <span>US$ 133–240</span></h2>
-    <p>Sugestão: levar <b>US$ 200</b> para as compras que faltam.</p>
-    <p class="nota">Valores são estimativas da lista original, não preços conferidos nas lojas.</p>
-  </section>
   <button class="limpar" id="limpar" type="button">Desmarcar tudo</button>
   <p class="rodape">Enviado por: Claude Code · 20/12/2026</p>
 </div>
 
 <script>
 const GRUPOS=[
- {t:"💄 Maquiagem",o:"US$ 27–33",n:"Orçamento sem o iluminador.",i:[
+ {t:"💄 Maquiagem",i:[
   ["maq-corretivo","Corretivo Mari Maria Cover Up"],
   ["maq-blush-rosa","Blush rosa Ruby Rose Stick"],
   ["maq-blush-pessego","Blush pêssego Ruby Rose Naturally Look"],
-  ["maq-esponja","Esponjinha Ruby Rose"],
   ["maq-pinceis","Kit de pincéis Cala (5 peças)"],
-  ["maq-iluminador","Iluminador","escolher na loja"]]},
- {t:"🧖‍♀️ Acessórios de autocuidado",o:"US$ 10–25",i:[
-  ["auto-gelo","Massageador facial de gelo"],
-  ["auto-roller","Roller facial"],
-  ["auto-guasha","Pedra Gua Sha"],
-  ["auto-mascara","Máscara gel refrescante para os olhos"]]},
- {t:"💇‍♀️ Cabelo",o:"US$ 15–30",i:[
+  ["maq-iluminador","Iluminador","escolher na loja"],
+  ["maq-esponja","Esponjinha Ruby Rose"]]},
+ {t:"📱 Eletrônicos",i:[
+  ["ele-ipad","iPad"],
+  ["ele-capa","Capa para iPad"]]},
+ {t:"💇‍♀️ Cabelo",i:[
   ["cab-escova","Escova alisadora elétrica"]]},
- {t:"📱 Eletrônicos",o:"já vistos na loja",i:[
-  ["ele-ipad","iPad","já visto na loja"],
-  ["ele-capa","Capa para iPad","já vista na loja"]]},
- {t:"🤍 Decoração do quarto",o:"US$ 30–60",n:"Estilo clean, delicado e aconchegante: branco, bege, creme e rosa-claro.",i:[
-  ["dec-abajur","Abajur delicado"],
-  ["dec-lencol","Jogo de lençol bonito"],
-  ["dec-almofada","Almofada decorativa rosinha"],
+ {t:"🧖‍♀️ Autocuidado",i:[
+  ["auto-roller","Roller facial gelado"]]},
+ {t:"🤍 Decoração do quarto",i:[
   ["dec-manta","Manta macia para o pé da cama"],
-  ["dec-vaso","Vasinho pequeno"],
-  ["dec-enfeite","Enfeite para a escrivaninha"],
-  ["dec-luminaria","Luminária de luz quente","opcional"],
-  ["dec-almofada2","Almofada de laço ou coração","opcional"]]},
- {t:"🧳 Mala",o:"US$ 36–55",i:[
-  ["mala","Uma mala média, rosa-claro","econômica e barata · nem muito grande, nem muito pequena"]]},
- {t:"✨ Joias",o:"US$ 15–37",n:"Nada de brincos, anéis ou outras peças!",i:[
-  ["joia-colar","Um colar dourado"],
-  ["joia-pulseira","Uma pulseira dourada"]]},
- {t:"✅ Já resolvido",o:"",i:[
-  ["res-perfumes","Perfumes","já comprados",true]]}
+  ["dec-vaso","Vasinho pequeno"]]}
 ];
 const estado={};           // id -> true/false
 const padrao={};
@@ -137,7 +116,7 @@ function pintar(){
   document.getElementById("progresso").style.width=(tot?ok/tot*100:0)+"%";
 }
 // guarda local (sempre) + banco compartilhado (quando disponível)
-const CHAVE="compras-paraguai-2026";
+const CHAVE="compras-paraguai-2026-v2";
 try{Object.assign(estado,JSON.parse(localStorage.getItem(CHAVE)||"{}"));}catch(e){}
 pintar();
 function salvarLocal(){try{localStorage.setItem(CHAVE,JSON.stringify(estado));}catch(e){}}
